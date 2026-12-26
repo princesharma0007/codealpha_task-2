@@ -1,159 +1,197 @@
 # LinguaFlow — Language Translation Tool
 
-A responsive language translation web app built for the CodeAlpha Internship Project. It uses Flask on the backend and the Google Cloud Translation API for real translations.
+**LinguaFlow** is a responsive web-based language translation application developed as part of the **CodeAlpha Internship Program**. It allows users to translate text between multiple languages using the DeepL Translation API.
+
+The application provides a simple interface for translating text, detecting the source language automatically, copying translated results, and listening to translations using browser text-to-speech functionality.
 
 ## Features
 
-- Text input with a 5,000-character limit and live character counter
-- Source and target language selectors
-- Automatic source-language detection
-- Swap languages
-- Google Cloud Translation API integration (credentials stay on the server)
-- Copy translated text
-- Text-to-speech using the browser Web Speech API
-- Loading state and clear error messages
-- Responsive desktop and mobile layout
+- **Text Translation:** Translate text between supported languages.
+- **Automatic Language Detection:** Automatically detect the source language.
+- **Multiple Language Support:** Select source and target languages.
+- **Language Swap:** Quickly switch source and target languages.
+- **Character Counter:** Live character counter with a 5,000-character limit.
+- **Copy Translation:** Copy translated text with one click.
+- **Text-to-Speech:** Listen to translated text using the browser Web Speech API.
+- **Loading Indicator:** Visual feedback while translation is processing.
+- **Error Handling:** Clear error messages for failed requests.
+- **Responsive Design:** Works on desktop and mobile devices.
 
-## Tech stack
+## Technology Stack
 
-- Python + Flask
-- HTML, CSS, JavaScript
-- Google Cloud Translation API v2
-- Browser Clipboard API and Web Speech API
-- Lucide icons
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| DeepL API | Language translation |
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Frontend interactions |
+| Requests | API communication |
+| Python-dotenv | Environment variable management |
+| Clipboard API | Copy translated text |
+| Web Speech API | Text-to-speech |
+| Lucide Icons | Interface icons |
+
+## Project Structure
+
+```text
+LinguaFlow/
+│
+├── app.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+│
+├── templates/
+│   └── index.html
+│
+└── static/
+    ├── css/
+    │   └── style.css
+    │
+    └── js/
+        └── app.js
+```
 
 ## Requirements
 
 - Python 3.9 or newer
-- A Google Cloud account
-- Cloud Translation API enabled in a Google Cloud project
-- An API key with access to the Cloud Translation API
-- Billing enabled for the Google Cloud project (Google may charge for API usage)
+- DeepL API account
+- DeepL API authentication key
+- Internet connection
 
-## Setup
+## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/LinguaFlow.git
 cd LinguaFlow
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a Virtual Environment
 
-macOS / Linux:
+**macOS / Linux**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Windows:
+**Windows**
 
 ```powershell
 py -m venv .venv
 .venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Google Cloud credentials
+### 4. Configure Environment Variables
 
-1. Open the [Google Cloud Console](https://console.cloud.google.com/).
-2. Select or create a project.
-3. Enable **Cloud Translation API**.
-4. Create an API key under APIs & Services → Credentials.
-5. Restrict the key to the Cloud Translation API and, where practical, restrict its usage.
-6. Copy `.env.example` to a new file named `.env`.
-7. Add your API key to `.env`:
+Create a `.env` file in the root directory of the project.
+
+Add your DeepL API credentials:
 
 ```env
-GOOGLE_TRANSLATE_API_KEY=your_actual_api_key
+DEEPL_API_KEY=your_deepl_api_key
+DEEPL_API_URL=https://api-free.deepl.com
 FLASK_DEBUG=true
 ```
 
-Never commit `.env` or expose the API key in frontend JavaScript. The `.gitignore` file already excludes `.env`.
+Replace `your_deepl_api_key` with your actual DeepL API key.
 
-### 5. Run the application
+**Important:** Never upload your `.env` file or expose your API key in frontend JavaScript or public repositories. The `.gitignore` file excludes `.env`.
+
+### 5. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open **http://127.0.0.1:5000** in your browser.
+Open your browser and visit:
 
-## API endpoint
+```text
+http://127.0.0.1:5000
+```
 
-### `POST /translate`
+LinguaFlow is now ready to use.
 
-Request:
+## API Endpoint
+
+### POST `/translate`
+
+The application uses a Flask REST endpoint to process translation requests.
+
+**Example Request:**
 
 ```json
 {
   "text": "Hello, how are you?",
   "source": "auto",
-  "target": "hi"
+  "target": "HI"
 }
 ```
 
-Use `"auto"` for automatic source-language detection. Otherwise, provide a supported language code such as `"en"` or `"fr"`.
+- `text`: Text to translate.
+- `source`: Source language code. Use `auto` for automatic detection.
+- `target`: Target language code supported by DeepL.
 
-Successful response:
+**Example Successful Response:**
 
 ```json
 {
   "translatedText": "नमस्ते, आप कैसे हैं?",
-  "detectedSourceLanguage": "en"
+  "detectedSourceLanguage": "EN"
 }
 ```
 
-Error responses contain an `error` message and an appropriate HTTP status code.
+Error responses return an appropriate HTTP status code along with an error message.
 
-## Project structure
+## How It Works
 
-```text
-LinguaFlow/
-├── app.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── README.md
-├── templates/
-│   └── index.html
-└── static/
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── app.js
-```
+1. The user enters text into the translation interface.
+2. The user selects the source and target languages.
+3. JavaScript sends the translation request to the Flask backend.
+4. Flask validates the input and securely retrieves the API key from environment variables.
+5. The backend sends the request to the DeepL Translation API.
+6. DeepL processes the text and returns the translated result.
+7. Flask sends the result back to the frontend.
+8. The translated text is displayed to the user.
 
-## GitHub publishing
+## Security and Error Handling
 
-After creating an empty GitHub repository named `LinguaFlow`, run:
+- API credentials are stored in environment variables.
+- API requests are processed through the backend.
+- Input validation prevents empty or oversized requests.
+- Request timeouts prevent the application from waiting indefinitely.
+- API errors and connection failures are handled with meaningful messages.
 
-```bash
-git init
-git add .
-git commit -m "Build LinguaFlow language translation tool"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/LinguaFlow.git
-git push -u origin main
-```
+## Future Improvements
 
-Before pushing, verify that `.env` is not tracked:
+- Add more translation providers.
+- Add translation history.
+- Support document translation.
+- Add voice input using speech recognition.
+- Improve language selection and search.
+- Add user accounts and saved translations.
 
-```bash
-git status
-```
+## Internship Project
 
-## Notes
+**Project Name:** Language Translation Tool
 
-- Real translation requires a valid Google Cloud API key and an enabled billing account.
-- The app does not include a fake or offline translation fallback.
-- Text-to-speech voices depend on the languages and voices installed in the user's browser or operating system.
-- The app limits each request to 5,000 characters to keep requests manageable. Check current Google Cloud quotas and pricing before production use.
-# codealpha_task-2
+**Project:** CodeAlpha Internship — Task 2
+
+**Developer:** Prince Sharma
+
+**GitHub:** [Add your repository link here]
+
+---
+
+*LinguaFlow — Breaking language barriers through technology.*
