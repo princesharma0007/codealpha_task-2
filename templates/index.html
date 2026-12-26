@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Translate text between languages with LinguaFlow.">
+  <title>LinguaFlow — Break Language Barriers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="/" aria-label="LinguaFlow home">
+      <span class="brand-mark"><i data-lucide="languages"></i></span>
+      <span>Lingua<span class="brand-accent">Flow</span></span>
+    </a>
+    <nav><a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#about">About</a></nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> LANGUAGE, WITHOUT LIMITS</div>
+      <h1>Break language<br><span>barriers.</span></h1>
+      <p>Translate words, sentences, and ideas with clarity.<br class="desktop-break"> Your conversations, understood everywhere.</p>
+    </section>
+
+    <section class="translator-card" aria-label="Translation workspace">
+      <div class="language-bar">
+        <div class="language-control">
+          <label for="source-language">FROM</label>
+          <select id="source-language">
+            <option value="auto">Detect language</option>
+          </select>
+        </div>
+        <button class="icon-button swap-button" id="swap-button" type="button" aria-label="Swap languages" title="Swap languages">
+          <i data-lucide="arrow-left-right"></i>
+        </button>
+        <div class="language-control target-control">
+          <label for="target-language">TO</label>
+          <select id="target-language"></select>
+        </div>
+      </div>
+
+      <div class="translation-panels">
+        <div class="panel input-panel">
+          <div class="panel-heading"><span>Your text</span><button class="text-button" id="clear-button" type="button"><i data-lucide="x"></i> Clear</button></div>
+          <textarea id="source-text" maxlength="5000" placeholder="Enter text to translate..." spellcheck="true"></textarea>
+          <div class="panel-footer"><span id="char-count">0 / 5,000</span><span class="input-hint">Up to 5,000 characters</span></div>
+        </div>
+        <div class="panel output-panel">
+          <div class="panel-heading"><span>Translation</span><span class="output-status" id="output-status">Ready when you are</span></div>
+          <div id="translated-text" class="translated-text" aria-live="polite">Your translation will appear here.</div>
+          <div class="panel-footer output-actions">
+            <span id="detected-language" class="detected-language"></span>
+            <div class="action-group">
+              <button class="icon-button" id="copy-button" type="button" aria-label="Copy translation" title="Copy translation" disabled><i data-lucide="copy"></i></button>
+              <button class="icon-button" id="speak-button" type="button" aria-label="Listen to translation" title="Listen to translation" disabled><i data-lucide="volume-2"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="translate-row">
+        <p class="error-message" id="error-message" role="alert"></p>
+        <button class="translate-button" id="translate-button" type="button">
+          <span class="button-label">Translate text</span><i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="feature-strip" id="about">
+      <div class="feature"><span class="feature-icon"><i data-lucide="globe-2"></i></span><div><h3>Many languages</h3><p>Connect across languages and cultures.</p></div></div>
+      <div class="feature"><span class="feature-icon"><i data-lucide="zap"></i></span><div><h3>Quick translation</h3><p>Get a translation in just a moment.</p></div></div>
+      <div class="feature"><span class="feature-icon"><i data-lucide="volume-2"></i></span><div><h3>Listen & learn</h3><p>Hear your translated text out loud.</p></div></div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 LinguaFlow</span><span>Built as part of the CodeAlpha Internship Program.</span></footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
